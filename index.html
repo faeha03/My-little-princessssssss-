@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(180deg, #ffb3c6, #ff5d8f);
+  overflow-x: hidden;
+  color: #4a0c2a;
+}
+
+/* screens */
+.screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.hidden {
+  display: none;
+}
+
+button {
+  margin-top: 25px;
+  padding: 14px 34px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  background: #fff;
+  color: #ff2f6d;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,255,255,0.6);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 22px;
+  animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* scroll */
+.scroll {
+  background: #fff3f7;
+  border-radius: 20px;
+  padding: 35px;
+  max-width: 800px;
+  margin: 30px auto;
+  box-shadow: 0 0 40px rgba(0,0,0,0.25);
+  animation: openScroll 2s ease forwards;
+}
+
+@keyframes openScroll {
+  from { transform: scaleY(0); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+/* kisses */
+.kiss {
+  position: fixed;
+  font-size: 22px;
+  animation: kissFloat 4s linear forwards;
+}
+
+@keyframes kissFloat {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-200px); }
+}
+
+/* proposal */
+.proposal {
+  margin: 60px auto;
+  text-align: center;
+}
+
+.ring {
+  font-size: 60px;
+  margin-top: 20px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px gold; }
+  to { text-shadow: 0 0 30px gold; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen" id="screen1">
+  <div>
+    <h1>For you, my love..........</h1>
+    <button onclick="startLove()">Tap gently ❤️</button>
+  </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="hidden" id="screen2">
+  <div class="scroll">
+    <p>
+For the past few days I’ve been carrying a lot in my heart..........some things said, some things unsaid, some moments that felt heavier than they should have, and yet through all of it one truth never moved even an inch inside me..........you..........I want you to know this calmly, clearly, without any rush or fear..........I am here, I choose you, and I am not going anywhere..........sometimes life doesn’t give us perfect days, sometimes it gives us tired ones, quiet ones, confusing ones, but even in those moments my love for you stays steady, grounded, unchanged..........if I ever felt distant or quiet, it was never because my feelings faded, it was because I was trying to carry things without letting them spill onto you, because I care about you more than my own comfort..........you matter to me in ways that go beyond words, beyond moods, beyond temporary storms..........I love you not just in happy moments but in the pauses, the silences, the in-betweens where real bonds are tested..........I admire your heart, your patience, your emotions, the way you feel deeply and genuinely, and I want you to know that I respect that more than you might ever realize..........if I’ve made mistakes, I see them, I own them, and I’m learning from them, not because I’m afraid of losing you, but because loving you makes me want to be better naturally..........you are not a phase in my life, not a distraction, not something temporary I hold onto for comfort..........you are someone I see in my tomorrow, in my growth, in my future choices, in the quiet stability I want to build..........I feel protective of you not because I want to control you, but because your heart is precious to me, because your presence in my life feels like something entrusted to me, something I never want to take lightly..........there are a thousand ways to love loudly, but I’m learning that loving steadily, patiently, and honestly is even stronger..........I don’t expect perfection from you, I never did, and I never will, I just want truth, connection, and the freedom for both of us to be human without fear..........even on days when words fail me, my intention towards you stays pure..........you are someone I want to stand beside, not ahead of, not behind, but with..........through clarity and confusion, laughter and seriousness, calm days and overwhelming ones..........I want you to feel safe with me, emotionally, mentally, genuinely safe to be yourself without second-guessing your worth or your place in my life..........because your place is already there, it doesn’t disappear with a bad day or a misunderstanding..........and as Valentine’s Day comes closer, I don’t want grand gestures to speak for me, I want honesty to..........so I’m saying this simply, sincerely, from my heart..........I love you deeply, I value you endlessly, and I cherish what we share more than I can ever explain..........
+    </p>
+  </div>
+
+  <div class="proposal">
+    <h2>Will you be my Valentine..........?</h2>
+    <div class="ring">💍❤️</div>
+  </div>
+</div>
+
+<script>
+function startLove() {
+  document.getElementById("screen1").style.display = "none";
+  document.getElementById("screen2").classList.remove("hidden");
+
+  // floating hearts
+  for (let i = 0; i < 40; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+
+  // kisses
+  let kissInterval = setInterval(() => {
+    let kiss = document.createElement("div");
+    kiss.className = "kiss";
+    kiss.innerHTML = "💋";
+    kiss.style.left = Math.random() * 100 + "vw";
+    kiss.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(kiss);
+    setTimeout(() => kiss.remove(), 4000);
+  }, 900);
+
+  setTimeout(() => clearInterval(kissInterval), 9000);
+}
+</script>
+
+</body>
+</html>
